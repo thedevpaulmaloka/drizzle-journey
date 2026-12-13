@@ -99,7 +99,7 @@
 1. **Warm-up:** SET NULL; time-zone conversion; git status states
 2. **PR #2:** handle CodeRabbit feedback → reply → merge
 3. **Node + TypeScript project:** `npm init`, TypeScript, `drizzle-orm`, `drizzle-kit`, a Postgres driver — check installed versions against the current Drizzle docs
-4. **Env validation at startup** (fail fast if `DATABASE_URL` is missing)
+4. **Env validation at startup** (fail fast if `DATABASE_URL` is missing) **plus a real connection check**, since a present URL can still hold the wrong password
 5. **`drizzle.config.ts` line by line**; first TCP connection from Node (`SELECT 1`)
 6. **GUI client** connected
 7. Ship as a PR → Phase 0 complete → Phase 1 (Week 2)

@@ -30,9 +30,11 @@ My daily notes on the Drizzle Track. Written for future me.
 - I got the NULL and JOIN questions right today on new data, after getting them wrong yesterday.
 - `COUNT(*)` counts every row, but `COUNT(column)` skips NULLs. That's why an author with no books
   gets 0 after a LEFT JOIN instead of 1.
-- Aggregates need `GROUP BY`. Group by the id, not just the name, or two people with the same name get merged.
+- `GROUP BY` is for one aggregate per group (e.g. books per author). A whole-table `COUNT(*)` works without it.
+  Group by the id, not just the name, or two people with the same name get merged.
 - `ON DELETE CASCADE` deletes child rows silently. `RESTRICT` blocks the delete, which is usually safer.
-- `serial` is only for ids the database generates. A foreign key is a plain `integer`.
+- `serial` is only for ids the database generates. A foreign key uses the same type as the key it
+  references: `integer` for an integer/serial id, `uuid` for a uuid id.
 - A Drizzle schema maps almost line by line onto `CREATE TABLE`.
 
 **What surprised me:** I knew money shouldn't be a float, but I didn't notice `real` in the Drizzle code.
@@ -68,8 +70,8 @@ Same rule, different syntax.
 
 **What I learned:**
 
-- `ON DELETE SET NULL` doesn't block anything. The parent row is deleted and the children stay with `NULL`.
-  A foreign key makes real "orphans" impossible.
+- `ON DELETE SET NULL` deletes the parent and keeps the children with `NULL`, but only if the FK column
+  allows NULL. If it's `NOT NULL`, Postgres rejects the whole delete (`23502`).
 - Choose the ON DELETE action by asking: is the child meaningful without its parent?
 - A bare `07:00` is a clock reading, not a moment. `timestamptz` stores the exact moment; every reader
   converts it to their own zone.
