@@ -50,11 +50,11 @@
 
 - Phase 0: Docker + Postgres via compose; psql basics; git hygiene; staging area; untracked vs ignored; branch → PR → CodeRabbit → reply → merge commit
 - Infra debugging: containers stuck in `Created` → missing WSL → WSL 2 backend
-- Day 4: ON DELETE semantics (SET NULL deletes the parent and keeps the children; "orphan" is impossible with an FK); time-zone foundations (UTC, offsets, wall clock vs moment, DST, named zones); Drizzle schema review (6/6 issues)
+- Day 4: ON DELETE semantics (SET NULL deletes the parent and keeps the children with NULL if the FK column is nullable; with NOT NULL the delete fails with `23502`; "orphan" is impossible with an FK); time-zone foundations (UTC, offsets, wall clock vs moment, DST, named zones); Drizzle schema review (6/6 issues); `git status` staged files show `A`
 
 ## Weak areas to revisit
 
-- `ON DELETE SET NULL` behaviour (deletes the parent; children are unassigned, not blocked)
+- `ON DELETE SET NULL` behaviour (deletes the parent and unassigns the children only if the FK column is nullable; with NOT NULL the parent delete fails with `23502`)
 - Time zones: converting between UTC and local; why named zones beat fixed offsets
 - Drizzle API spelling: `.notNull()`, `timestamp(..., { withTimezone: true })`, `numeric(..., { precision, scale })`
 - Being specific: name exactly what breaks, not just "there's a mismatch"
