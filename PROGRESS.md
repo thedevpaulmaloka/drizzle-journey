@@ -86,7 +86,7 @@
 ## Open PRs and pending CodeRabbit feedback
 
 - PR #1 `feat/repo-skeleton`: merged (`dfa67f7`). Carry-over: digest pinning for CI/prod later
-- PR #2 `docs/progress-and-log`: merged (`b85497b`). Credential-drift note now resolved by `db:check` (PR #3)
+- PR #2 `docs/progress-and-log`: merged (`b85497b`). Credential drift: `db:check` proves the URL logs in; keeping `DATABASE_URL` in sync with the volume's credentials is still a manual step
 - PR #3 `feat/drizzle-setup`: open — handle CodeRabbit feedback at the start of Day 6
 
 ## Senior competency matrix
