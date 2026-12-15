@@ -11,7 +11,16 @@ try {
     throw new Error(`Expected one result, got ${result.length}`);
   }
 
-  console.log("Connected:", result.rows[0]);
+  const row = result.rows[0];
+  if (!row) {
+    throw new Error("Connection check returned no rows");
+  }
+  if (row.inet_server_addr === null) {
+    throw new Error(
+      "Connected via Unix socket, not TCP; this check requires TCP",
+    );
+  }
+  console.log("Connected over TCP:", row);
 } finally {
   await pool.end();
 }
