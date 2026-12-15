@@ -80,3 +80,34 @@ Same rule, different syntax.
 - I found all 6 problems in a Drizzle table, including the missing composite UNIQUE.
 
 **What I'm still unsure about:** Drizzle's exact syntax (`withTimezone`, constraints in the third argument).
+
+**From the PR #2 review:** CodeRabbit flagged 5 lines, and they were all the same mistake: I wrote rules
+as "always X" when the truth is "X, unless…".
+
+- `GROUP BY` is only needed for one result per group; `SELECT COUNT(*) FROM books` works without it.
+- A foreign key uses the same type as the key it points to, so `uuid` for a `uuid` id.
+- `SET NULL` fails with `23502` if the foreign key column is `NOT NULL`.
+- Checking that `DATABASE_URL` exists doesn't prove the password inside it is right.
+
+Lesson: when I write a rule down, I'll ask "when is this NOT true?"
+
+## 2026-12-15: Week 1, Day 5
+
+**What I did:** Set up Drizzle on 1.0.0-rc.6, validated env at startup, connected from code over TCP,
+and connected a GUI client.
+
+**What I learned:**
+
+- `npm view <pkg> dist-tags` shows the release channels. `latest` was 0.45.4, `rc` was 1.0.0-rc.6.
+  I chose the RC, pinned exactly, so I don't have to relearn APIs that 1.0 removes.
+- `^8.23.1` allows any 8.x update; an exact version allows none.
+- Install scripts are a supply-chain risk. I tested first, then denied esbuild's because tsx worked without it.
+- `package.json` is policy, `package-lock.json` is the record. Commit both.
+- Node can load `.env` itself with `process.loadEnvFile()`, so I didn't need dotenv.
+- Fail fast: check config once at startup, never print the secret in the error.
+- Drizzle 1.0's `execute()` can return an array; `Array.isArray` narrows the type.
+- `pg_hba.conf` rules are read top-down and the first match wins. My TCP connection matched `scram-sha-256`,
+  so the password really was checked.
+- SSL can be off only when the connection never leaves the machine.
+
+**What surprised me:** `git diff` showed nothing because the files were still untracked.
