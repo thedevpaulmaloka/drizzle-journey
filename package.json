@@ -1,0 +1,35 @@
+{
+  "name": "drizzle-journey",
+  "version": "1.0.0",
+  "description": "My path from entry-level to senior data-layer engineer with SQL, PostgreSQL and Drizzle ORM.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thedevpaulmaloka/drizzle-journey.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/thedevpaulmaloka/drizzle-journey/issues"
+  },
+  "homepage": "https://github.com/thedevpaulmaloka/drizzle-journey#readme",
+  "dependencies": {
+    "drizzle-orm": "1.0.0-rc.6",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "1.0.0-rc.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
