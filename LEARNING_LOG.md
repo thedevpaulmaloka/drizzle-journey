@@ -111,3 +111,15 @@ and connected a GUI client.
 - SSL can be off only when the connection never leaves the machine.
 
 **What surprised me:** `git diff` showed nothing because the files were still untracked.
+
+**From the PR #3 review:**
+
+- `db:check` passing proves the URL can log in right now. It doesn't prove `DATABASE_URL` matches
+  `POSTGRES_PASSWORD`; I'd over-claimed that the drift was "resolved".
+- A check must only pass for the right reason. Mine would have printed "Connected" over a Unix socket too,
+  so it now fails unless `inet_server_addr()` is non-NULL.
+- `connectionTimeoutMillis` bounds opening a connection, not a query that never answers.
+- I deferred the query-timeout comment instead of fixing it: the pool is shared, so a global deadline
+  is a design decision for Phase 4. Not every review comment has to become a code change, but every
+  one needs an answer.
+- My markdown table broke when an old row stayed above the header. Check the preview before committing.
