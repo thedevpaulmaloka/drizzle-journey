@@ -5,7 +5,7 @@
 - **Phase:** 1 (SQL and Relational Foundations), started
 - **Week:** 2
 - **Day:** 1 complete (warm-up 3/3 on the checkpoint misses; keys and identity; first Phase 1 SQL file)
-- **Status:** Phase 0 ✅ · PR #1–#4 merged ✅ · PR #5 `feat/phase-1-keys-and-identity` being opened
+- **Status:** Phase 0 ✅ · PR #1–#4 merged ✅ · PR #5 `feat/phase-1-keys-and-identity` open (3 Minor CodeRabbit comments, being fixed)
 - **Study notes:** [Week 1 Cornell notes](https://claude.ai/artifact/De2dXyG5jMbb4ZtaMnv5d9)
 
 ## Environment
@@ -65,39 +65,40 @@ W2 D1 follow-up: all three misses (COUNT/SUM after LEFT JOIN, junction table, SE
 - Day 4: ON DELETE semantics; time-zone foundations; Drizzle schema review (6/6); PR #2 review lessons
 - Day 5: npm dist-tags, pinning, lockfile, install scripts; strict tsconfig; fail-fast env; Drizzle Pool client; `execute()` union narrowing; TCP vs socket; `pg_hba`; `drizzle.config.ts`; SSL on loopback
 - Day 6: weekly checkpoint 7/10; `SUM` of only NULLs is NULL; Week 1 Cornell notes
-- **W2 D1 (keys and identity):** `COALESCE(x, fallback)`; naming junction tables (real-world noun, else `owner_child`; link with its own data = an entity); composite UNIQUE scopes uniqueness ("unique within what?"); natural vs surrogate keys (surrogate PK + UNIQUE natural key; FKs point at the stable id); plain `integer PRIMARY KEY` has no generator (`23502`); `serial` = integer + sequence default, bypassable → later collision (`23505`); sequences never give numbers back, gaps are normal; `GENERATED ALWAYS AS IDENTITY` refuses hard-coded ids (`428C9`, `OVERRIDING SYSTEM VALUE` for deliberate imports); `bigint` identity as default; `uuid` for public/unguessable or client-generated ids (`uuidv7()` in PG 18); Drizzle `bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity()`; CHECK violation `23514`; `psql -v ON_ERROR_STOP=1` with `docker compose exec -T` and `<`; sandbox schema + `search_path`
+- **W2 D1 (keys and identity):** `COALESCE(x, fallback)`; naming junction tables (real-world noun, else `owner_child`; link with its own data = an entity); composite UNIQUE scopes uniqueness ("unique within what?"); natural vs surrogate keys (surrogate PK + UNIQUE natural key; FKs point at the stable id); plain `integer PRIMARY KEY` has no generator (`23502`); `serial` = integer + sequence default, bypassable → later collision (`23505`) when a hard-coded id equals a value the sequence will hand out; sequences never give numbers back, gaps are normal (failed inserts can use up numbers); `GENERATED ALWAYS AS IDENTITY` refuses hard-coded ids (`428C9`, `OVERRIDING SYSTEM VALUE` for deliberate imports); `bigint` identity as default; `uuid` for public/unguessable or client-generated ids (`uuidv7()` in PG 18); Drizzle `bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity()`; CHECK violation `23514`; auto-generated constraint names identify which rule failed; `psql -v ON_ERROR_STOP=1` with `docker compose exec -T` and `<`; sandbox schema + `search_path`
 
 ## Weak areas to revisit
 
 - Explaining cause and effect precisely (which insert was blocked, and why that protected the next one)
 - Scope of UNIQUE: unique _within what_?
 - Consistency pass before submitting answers (improved on W2 D1)
+- Markdown tables: replace whole files cleanly and check the Preview (PROGRESS.md table broke again in PR #5)
 - `pg_hba`: `address` is where the client connects _from_ as Postgres sees it inside the container
 - `^` ranges: below the next major version
 - Drizzle API spelling: `.notNull()`, `timestamp(..., { withTimezone: true })`, `numeric(..., { precision, scale })`, `.generatedAlwaysAsIdentity()`
 
 ## Spaced-repetition queue
 
-| Due                | Item                                                                                                           |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| W2 D2              | `serial` + one hard-coded id: what happens to the next normal insert, and why? (`23505`) vs identity (`428C9`) |
-| W2 D2              | Unique _within what_? Pick the right composite UNIQUE for a scenario                                           |
-| W2 D2              | `pg_hba`: which rule applies to a TCP connection from Windows, and why not the `127.0.0.1` rule?               |
-| W2 D2              | `^8.23.1`: highest version it allows                                                                           |
-| W2 D3              | Natural vs surrogate key: why FKs point at the surrogate                                                       |
-| W2 D3              | Why `db:check` passing doesn't prove `DATABASE_URL` matches `POSTGRES_PASSWORD`                                |
-| W2 D3              | Connection timeout vs query timeout                                                                            |
-| W2 D4              | Error codes: 23502, 23503, 23505, 23514, 428C9 — what each means                                               |
-| W2 D4              | `timestamptz` conversion incl. date rollover                                                                   |
-| W2 D5              | INNER vs LEFT JOIN row counts; 1NF in one sentence                                                             |
-| W2 D6 (checkpoint) | COUNT(\*) vs COUNT(col) vs SUM after LEFT JOIN (passed W2 D1)                                                  |
-| W2 D6 (checkpoint) | Junction table from scratch (passed W2 D1)                                                                     |
-| W2 D6 (checkpoint) | SET NULL parent/children/fail case (passed W2 D1)                                                              |
+| Due                | Item                                                                                                                                                                                                                              |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| W2 D2              | `serial`: after one normal insert (id 1), someone hard-codes id 2. What happens to the next normal insert, and why (`23505`)? Why would a hard-coded id of 100 _not_ cause a failure until much later? Compare identity (`428C9`) |
+| W2 D2              | Unique _within what_? Pick the right composite UNIQUE for a scenario                                                                                                                                                              |
+| W2 D2              | `pg_hba`: which rule applies to a TCP connection from Windows, and why not the `127.0.0.1` rule?                                                                                                                                  |
+| W2 D2              | `^8.23.1`: highest version it allows                                                                                                                                                                                              |
+| W2 D3              | Natural vs surrogate key: why FKs point at the surrogate                                                                                                                                                                          |
+| W2 D3              | Why `db:check` passing doesn't prove `DATABASE_URL` matches `POSTGRES_PASSWORD`                                                                                                                                                   |
+| W2 D3              | Connection timeout vs query timeout                                                                                                                                                                                               |
+| W2 D4              | Error codes: 23502, 23503, 23505, 23514, 428C9 — what each means                                                                                                                                                                  |
+| W2 D4              | `timestamptz` conversion incl. date rollover                                                                                                                                                                                      |
+| W2 D5              | INNER vs LEFT JOIN row counts; 1NF in one sentence                                                                                                                                                                                |
+| W2 D6 (checkpoint) | COUNT(\*) vs COUNT(col) vs SUM after LEFT JOIN (passed W2 D1)                                                                                                                                                                     |
+| W2 D6 (checkpoint) | Junction table from scratch (passed W2 D1)                                                                                                                                                                                        |
+| W2 D6 (checkpoint) | SET NULL parent/children/fail case (passed W2 D1)                                                                                                                                                                                 |
 
 ## Open PRs and pending CodeRabbit feedback
 
 - PR #1–#4: merged (latest `97bd9c1`). Carry-overs: digest pinning for CI/prod later; query timeout deferred to Phase 4 (shared pool)
-- PR #5 `feat/phase-1-keys-and-identity`: being opened (playlists SQL + PROGRESS + learning log for Day 6 and W2 D1). Handle CodeRabbit feedback at the start of W2 D2.
+- PR #5 `feat/phase-1-keys-and-identity`: open. 3 Minor comments accepted: create `sandbox` schema before `search_path`; capture fixture ids with `RETURNING … \gset` so the exercise is re-runnable; make the serial-collision review question precise. Also fixing a broken table in PROGRESS.md. Open design question for W2 D2: `ON DELETE` for `playlist_songs` (CASCADE vs RESTRICT)
 - Credential drift: keeping `DATABASE_URL` in sync with the volume's credentials is a manual step (`ALTER ROLE`, update URL, rerun `db:check`)
 
 ## Senior competency matrix
@@ -107,18 +108,19 @@ W2 D1 follow-up: all three misses (COUNT/SUM after LEFT JOIN, junction table, SE
 | SQL fluency                   | Junior | W2 D1: all three checkpoint misses fixed on new data; reads and predicts error codes (23502, 23505, 23514, 428C9)                                                                                   |
 | Data modeling                 | Junior | playlist_songs: identity PK, matching bigint FKs, two scoped composite UNIQUEs, CHECK, timestamptz                                                                                                  |
 | Drizzle mastery               | Entry  | 1.0 RC setup; identity column syntax seen. Query API not started                                                                                                                                    |
-| Migrations and deployment     | Entry  | `drizzle.config.ts`; knows migrations are committed and run by CI; `ON_ERROR_STOP` habit                                                                                                            |
+| Migrations and deployment     | Entry  | `drizzle.config.ts`; knows migrations are committed and run by CI; `ON_ERROR_STOP` habit; re-runnable scripts (PR #5 review)                                                                        |
 | Performance                   | Entry  | n/a                                                                                                                                                                                                 |
 | Security                      | Junior | `.env` ignored and verified; loopback bind; noreply email; push protection; least-privilege CodeRabbit; denied unneeded install script; secrets never printed; `pg_hba` + SSL-on-loopback reasoning |
 | Testing                       | Entry  | W2 D1: proved constraints by trying to break them                                                                                                                                                   |
-| Code review and communication | Junior | PR #2–#4; commit bodies explain decisions                                                                                                                                                           |
+| Code review and communication | Junior | PR #2–#5; commit bodies explain decisions                                                                                                                                                           |
 | Mentoring                     | Entry  | n/a                                                                                                                                                                                                 |
 
 ## Next session plan (Week 2, Day 2)
 
-1. **PR #5:** handle CodeRabbit feedback → reply → merge (merge commit)
+1. **PR #5:** confirm CodeRabbit re-review → merge (merge commit) if not done
 2. **Warm-up:** W2 D2 review items (serial vs identity collision, UNIQUE scope, pg_hba, `^` range)
-3. **Concept: data types in depth** — `text` vs `varchar(n)` (and why Postgres treats them nearly the same), `numeric` vs integer cents, `boolean`, `date` vs `timestamptz`, `uuid`; choosing types from meaning; SQL first, then Drizzle
-4. **Practice + build:** extend the playlist exercise (or start the Phase 1 domain sketch) in `phase-1-sql-foundations/sql/02-*.sql`
-5. PRs: mentor writes commit messages and PR title + description (Conventional Commits; template What / Why / How / Migration impact / What I learned / Questions for reviewers)
-6. **Week 2 end (Day 6):** weekly checkpoint + Week 2 Cornell study notes (mentor writes them)
+3. **Design decision:** `ON DELETE` for `playlist_songs` foreign keys (CASCADE vs RESTRICT), as a small follow-up PR
+4. **Concept: data types in depth** — `text` vs `varchar(n)` (and why Postgres treats them nearly the same), `numeric` vs integer cents, `boolean`, `date` vs `timestamptz`, `uuid`; choosing types from meaning; SQL first, then Drizzle
+5. **Practice + build:** `phase-1-sql-foundations/sql/02-*.sql`
+6. PRs: mentor writes commit messages and PR title + description (Conventional Commits; template What / Why / How / Migration impact / What I learned / Questions for reviewers)
+7. **Week 2 end (Day 6):** weekly checkpoint + Week 2 Cornell study notes (mentor writes them)
