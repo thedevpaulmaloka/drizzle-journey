@@ -1,5 +1,8 @@
 -- phase-1-sql-foundations/sql/01-playlists.sql
--- Week 2, Day 1: keys and identity. Runs in the sandbox schema.
+-- Week 2, Day 1: keys and identity. Setup for a fresh sandbox: run ONCE.
+-- Not re-runnable by design: CREATE TABLE IF NOT EXISTS would silently skip a
+-- table whose definition changed (schema drift). Migrations solve this in Phase 2.
+-- To start over: DROP SCHEMA sandbox CASCADE;  -- deletes EVERYTHING in sandbox
 CREATE SCHEMA IF NOT EXISTS sandbox;
 SET search_path TO sandbox;
 

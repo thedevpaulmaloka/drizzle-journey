@@ -1,6 +1,8 @@
 -- phase-1-sql-foundations/exercises/01-playlists-constraint-checks.sql
--- Run interactively in psql after sql/01-playlists.sql. Safe to re-run:
--- each run creates its own playlist and songs and uses their generated ids.
+-- Run in psql after sql/01-playlists.sql. Safe to re-run: each run creates its
+-- own playlist and songs and uses their generated ids.
+\set ON_ERROR_STOP 0
+\set VERBOSITY verbose
 SET search_path TO sandbox;
 
 INSERT INTO playlists (name) VALUES ('Road trip') RETURNING id AS playlist_id \gset
