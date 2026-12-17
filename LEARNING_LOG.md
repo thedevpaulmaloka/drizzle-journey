@@ -123,3 +123,41 @@ and connected a GUI client.
   is a design decision for Phase 4. Not every review comment has to become a code change, but every
   one needs an answer.
 - My markdown table broke when an old row stayed above the header. Check the preview before committing.
+
+## 2026-12-16: Week 1, Day 6 (review day)
+
+**What I did:** Merged PR #4 with a clean review, took my first weekly checkpoint (7/10), and got my
+Week 1 Cornell notes.
+
+**What I got right:** GROUP BY, the uuid foreign key, `<>` vs `IS DISTINCT FROM`, the year-end time zone
+question, and the bugs in `db:check`.
+
+**What I got wrong:**
+
+- I summed the totals when the query said `COUNT(*)`. COUNT counts rows, SUM adds values.
+  After a LEFT JOIN, `COUNT(*)` gives 1 for a customer with no orders, `COUNT(o.id)` gives 0,
+  and `SUM(o.total)` gives NULL (use `COALESCE`).
+- I used `serial` for foreign keys again, under pressure. Foreign keys are `integer`.
+- I said SET NULL keeps the parent. It deletes the parent and unassigns the children.
+
+**Lesson:** Two of my answers contradicted themselves. Before I submit, I'll check that all my
+answers can be true at the same time.
+
+## 2026-12-17: Week 2, Day 1 (Phase 1 begins)
+
+**What I did:** Fixed all three of my checkpoint misses on new data, learned keys and identity
+in psql, and wrote my first Phase 1 SQL file.
+
+**What I learned:**
+
+- `COALESCE(SUM(x), 0)` turns a NULL sum into 0. It needs the fallback value.
+- A composite UNIQUE answers "unique within what?". `UNIQUE (position)` would be unique across every playlist.
+- Natural keys (email, ISBN) can change; surrogate ids don't. Use a surrogate primary key plus UNIQUE on the natural key,
+  so foreign keys point at something stable.
+- `serial` is just integer + a sequence default. One hard-coded id later makes a normal insert fail with 23505.
+- `GENERATED ALWAYS AS IDENTITY` refuses hard-coded ids (428C9), so the counter can't fall behind the data.
+  Default choice: `bigint` identity.
+- Sequences never give numbers back, so gaps in ids are normal.
+- Error codes so far: 23502 not null, 23503 foreign key, 23505 unique, 23514 check, 428C9 identity.
+
+**What surprised me:** A rejected row still used up an id number.
