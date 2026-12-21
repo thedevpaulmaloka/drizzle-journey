@@ -161,3 +161,67 @@ in psql, and wrote my first Phase 1 SQL file.
 - Error codes so far: 23502 not null, 23503 foreign key, 23505 unique, 23514 check, 428C9 identity.
 
 **What surprised me:** A rejected row still used up an id number.
+
+## 2026-12-19: Week 2, Day 2
+
+**What I did:** A short evening session: four warm-up questions and a design decision for `playlist_songs`.
+
+**What I got right:** All four warm-up questions, including `pg_hba` and the `^` range, which I only half got
+on the checkpoint.
+
+**What I learned:**
+
+- A hard-coded id in a `serial` table is a time bomb: nothing fails until the counter reaches that number,
+  maybe months later. Identity fails straight away with 428C9.
+- `UNIQUE (email)` is unique across the whole table; `UNIQUE (company_id, employee_number)` is unique within
+  each company.
+- Two foreign keys on the same table can need different ON DELETE rules. For `playlist_songs`:
+  - `playlist_id` → CASCADE, because an entry means nothing once its playlist is gone.
+  - `song_id` → RESTRICT, because removing a song must never silently change thousands of users' playlists
+    or leave gaps in their positions.
+- I needed a refresher on ON DELETE before I could decide. The question to ask is: is the child meaningful
+  without this parent?
+- Say the "because", not just the rule.
+
+## 2026-12-20: Week 2, Day 3
+
+**What I did:** Made my first live schema change, proved it with a test, and started on data types.
+
+**What I learned:**
+
+- I decided ON DELETE for a comments table without help: `post_id` CASCADE (comments mean nothing without
+  the post), `author_id` nullable + SET NULL (comments stay readable as "deleted user").
+- To change a foreign key's rule on an existing table, you drop and re-add the constraint. Doing all of it
+  in ONE `ALTER TABLE` statement is atomic, so there's never a moment with no foreign key. The data stays.
+- Never edit a script that has already run. Add a new one. 01 then 02 is the history.
+- RESTRICT raises 23001 (restrict_violation); the default NO ACTION raises 23503. My test caught a wrong
+  expected code. That's what tests are for.
+- After a cascade, psql says `DELETE 1` even if the cascade removed thousands of child rows.
+- SQLSTATE classes: 22 = the value doesn't fit the type, 23 = it breaks a rule, 42 = syntax/schema problem.
+- `text` is the default. `varchar(n)` just adds a length check (22001). `char(n)` pads with spaces, and my app
+  would receive `"hi   "`.
+- `CREATE TEMP TABLE` is perfect for experiments: it disappears when the session ends.
+
+**What tripped me up:** Twice I typed Git Bash commands while I was still inside psql. `$` is Git Bash,
+`=#` is psql, `-#` means psql is waiting for the rest of a statement.
+
+## 2026-12-21: Week 2, Day 4
+
+**What I did:** Warm-up 4/4, then data types: money, boolean and time, all as predict-then-run experiments.
+
+**What I learned:**
+
+- Leftover fixtures can make a test pass for the wrong reason, not just fail.
+- Error classes map to API responses: 22xxx = bad input shape (400), 23xxx = breaks a rule (409),
+  42703 = our own bug (500).
+- Splitting DROP and ADD CONSTRAINT can let a bad row in, then make the ADD fail, leaving no foreign key.
+- Money: floats drift (0.30000000000000004). numeric(10,2) silently ROUNDS 19.999 to 20.00, but rejects
+  123456789.99 (22003). Max is 99,999,999.99. Drizzle returns numeric as a string on purpose.
+- Boolean: a NULL flag falls out of both WHERE flag and WHERE NOT flag, so active + inactive ≠ total.
+  Flags should be NOT NULL with a deliberate default.
+- Time: a timestamp typed without an offset is read in the session's time zone. A `timestamp` column
+  silently throws away an offset. The same moment can be 2026-12-31 in UTC and 2027-01-01 in Johannesburg.
+  Always send timestamps with an offset.
+
+**What I got wrong:** I converted Johannesburg → UTC the wrong way (going to UTC from UTC+2, you subtract),
+and swapped which zone gives which date.
