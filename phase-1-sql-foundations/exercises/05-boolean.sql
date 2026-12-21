@@ -3,6 +3,7 @@
 \set ON_ERROR_STOP 0
 \set VERBOSITY verbose
 
+DROP TABLE IF EXISTS pg_temp.accounts;
 CREATE TEMP TABLE accounts (
   name      text NOT NULL,
   is_active boolean

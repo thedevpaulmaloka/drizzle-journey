@@ -4,6 +4,7 @@
 \set ON_ERROR_STOP 0
 \set VERBOSITY verbose
 
+DROP TABLE IF EXISTS pg_temp.text_types;
 CREATE TEMP TABLE text_types (
   a text,
   b varchar(5),

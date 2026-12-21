@@ -172,7 +172,7 @@ on the checkpoint.
 **What I learned:**
 
 - A hard-coded id in a `serial` table is a time bomb: nothing fails until the counter reaches that number,
-  maybe months later. Identity fails straight away with 428C9.
+  maybe months later. GENERATED ALWAYS AS IDENTITY fails straight away with 428C9 (BY DEFAULT would accept the hard-coded id).
 - `UNIQUE (email)` is unique across the whole table; `UNIQUE (company_id, employee_number)` is unique within
   each company.
 - Two foreign keys on the same table can need different ON DELETE rules. For `playlist_songs`:
@@ -219,7 +219,7 @@ on the checkpoint.
   123456789.99 (22003). Max is 99,999,999.99. Drizzle returns numeric as a string on purpose.
 - Boolean: a NULL flag falls out of both WHERE flag and WHERE NOT flag, so active + inactive ≠ total.
   Flags should be NOT NULL with a deliberate default.
-- Time: a timestamp typed without an offset is read in the session's time zone. A `timestamp` column
+- Time: a value without an offset going into a timestamptz column is read in the session's time zone; a timestamp column keeps the date and time exactly as typed. A `timestamp` column
   silently throws away an offset. The same moment can be 2026-12-31 in UTC and 2027-01-01 in Johannesburg.
   Always send timestamps with an offset.
 

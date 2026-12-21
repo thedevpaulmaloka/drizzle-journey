@@ -3,6 +3,7 @@
 \set ON_ERROR_STOP 0
 \set VERBOSITY verbose
 
+DROP TABLE IF EXISTS pg_temp.prices;
 CREATE TEMP TABLE prices (
   as_float   double precision,
   as_numeric numeric(10, 2),
