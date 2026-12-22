@@ -26,6 +26,7 @@ SELECT label, at_tz, at_plain FROM events;
 SELECT at_tz::date                      AS date_in_jhb,
        (at_tz AT TIME ZONE 'UTC')::date AS date_in_utc
 FROM events WHERE label = 'no offset';
+SET TIME ZONE 'UTC';  -- restore the session setting this demo changed
 
 -- Observed (PostgreSQL 18.7, session time zone UTC):
 --   'no offset' is read in the SESSION's time zone (UTC here): 22:30+00
