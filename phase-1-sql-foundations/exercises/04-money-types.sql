@@ -5,7 +5,7 @@
 
 DROP TABLE IF EXISTS pg_temp.prices;
 CREATE TEMP TABLE prices (
-  as_float   double precision,
+  as_float   double precision, -- DEMO: deliberate anti-pattern (float money)
   as_numeric numeric(10, 2),
   as_cents   integer
 );

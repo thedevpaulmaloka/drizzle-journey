@@ -8,7 +8,7 @@ DROP TABLE IF EXISTS pg_temp.events;
 CREATE TEMP TABLE events (
   label    text NOT NULL,
   at_tz    timestamptz,
-  at_plain timestamp
+  at_plain timestamp -- DEMO: deliberate anti-pattern (no time zone)
 );
 
 INSERT INTO events VALUES
