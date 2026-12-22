@@ -12,6 +12,13 @@ reviews:
       instructions: |
         Flag destructive statements (DROP, TRUNCATE, DELETE without WHERE).
         Flag money stored as float/real and timestamps without time zone.
+    - path: "phase-*/exercises/**"
+      instructions: |
+        These files are learning experiments. A line marked "-- DEMO: deliberate anti-pattern"
+        shows a bad practice on purpose; do not flag that line for the practice it demonstrates.
+        Temp tables and DROP TABLE IF EXISTS pg_temp.<name> resets are intentional scratch setup.
+        Still flag real problems: wrong "expected:" comments, checks that can pass or fail for
+        the wrong reason, results that change on re-run, and unlabelled bad practices.
     - path: "compose.yaml"
       instructions: |
         Check that no secrets are hard-coded and ports are not exposed beyond localhost.
