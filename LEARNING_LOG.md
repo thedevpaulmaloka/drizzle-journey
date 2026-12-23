@@ -237,3 +237,46 @@ and swapped which zone gives which date.
   a `timestamp` column). I declined them with reasons and will teach the reviewer instead of weakening the demos.
 - If a cascade deletes rows and I later revert the schema change, those rows don't come back.
 - CodeRabbit's free plan ran out of reviews for the hour. I didn't merge unreviewed fixes to beat midnight.
+
+## 2026-12-22: Week 2, Day 5
+
+**What I did:** Warm-up, merged PR #6 after a second review round, and opened and merged PR #7, which taught
+CodeRabbit about my deliberate demos.
+
+**What I got right:** Both time-zone conversions, including the date rollover (yesterday I got the direction
+wrong). Going to UTC from Johannesburg, subtract 2 hours; coming back, add 2.
+
+**What I learned:**
+
+- `DROP TABLE IF EXISTS prices` without `pg_temp.` could drop a REAL table if no temp one exists yet.
+  Always say exactly what you mean to drop.
+- When a review's second round only finds low-value edge cases outside the change's purpose, answer
+  them with reasons and ship. Every comment still gets a reply.
+- Instead of arguing with the same false positive every PR, teach the reviewer: label the line
+  (`-- DEMO: deliberate anti-pattern`) and add a narrow path instruction. It worked on PR #7.
+- `sed` that matches nothing changes nothing, silently. I said "2 lines" when grep showed 1. Count the output.
+- `cat -A` shows hidden characters: `$` = end of line, `^M` = Windows line ending.
+- Comparing a `timestamp` with a `timestamptz` converts using the session time zone.
+- A script that changes a session setting should put it back.
+
+## 2026-12-23: Week 2, Day 6 (review day)
+
+**What I did:** Week 2 checkpoint (7/10), a remediation query, and my Week 2 Cornell notes.
+
+**What I got right:** All the design questions: ON DELETE for orders and order items with reasons and
+matching nullability, error codes mapped to API responses, nullable boolean counts, and serial vs
+identity modes.
+
+**What I got wrong:** Six answers were only partly right, and the reason was the same each time: I
+answered part of the question.
+
+- I wrote two queries when it asked for one, and forgot GROUP BY and COALESCE.
+- I fixed four bugs in the enrollments table but kept `UNIQUE (course_id)`, which allows only one
+  student per course.
+- RESTRICT raises 23001; the default NO ACTION raises 23503.
+- `numeric(6,2)` rounds `1234.567` to `1234.57`: it rounds at the third decimal.
+- A `timestamp` column throws the `+02` away, and `::date` returns only a date.
+- The TEMP-table fix is `DROP TABLE IF EXISTS pg_temp.scores;` BEFORE `CREATE`.
+
+**Lesson:** Before I submit, reread the question and tick off everything it asks for.
+In my remediation query I copied `GROUP BY t.id` from the last query when the alias was `a`.
