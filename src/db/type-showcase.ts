@@ -19,3 +19,8 @@ export const typeShowcase = pgTable('type_showcase', {
 //   code: string | null (nullable) · price: string (numeric stays exact)
 //   isActive: boolean · happenedAt: Date (timestamptz = a moment)
 //   birthday: string | null (date = a calendar day; a JS Date would invent a time and zone)
+// Observed insert types ($inferInsert):
+//   required: name, price, happenedAt
+//   optional because of a default: publicId, isActive (omit them; null is not allowed)
+//   optional because nullable: code, birthday (omit them or send null)
+//   id is NOT in the insert type at all: GENERATED ALWAYS (428C9 at runtime) is caught at compile time
